@@ -1,74 +1,66 @@
-# AI & Academic Performance: Data Analysis in R
+# AI use and academic performance — statistical analysis in R
 
-## Overview
+**Individual academic project · M1 BDEEM · R / exploratory analysis**
 
-This repository contains an individual data analysis project developed as part of my Master's degree in Business Intelligence (BDEEM) at Université Marie et Louis Pasteur.
-
-The project explores the relationship between the use of AI-based learning tools and academic performance using a dataset of student characteristics, study habits and AI usage.
-
-The analysis was conducted in R and combines data preparation, descriptive statistics, data visualisation and linear regression.
+An exploratory analysis of whether the use of AI-based study tools is associated with final academic scores. The goal was to move from descriptive comparisons to an adjusted regression, **without equating an observational association with causality**.
 
 ## Research question
 
-Is the use of AI-based learning tools associated with students' academic performance?
+Are final scores different for students reporting AI tool use, and is time spent using AI associated with scores after accounting for daily study time?
 
-The analysis focuses on:
+## My contribution and analytical workflow
 
-- differences in final academic scores between AI users and non-users
-- the relationship between AI usage time and final academic scores
-- the role of daily study time when analysing this relationship
+I used R to prepare the working dataset, inspect variables and missing values, compare score distributions, and estimate a multiple linear regression.
 
-Because the dataset is observational, the results are interpreted as associations rather than causal effects.
+The script [`analysis.R`](analysis.R) documents the workflow:
 
-## Methodology
+1. Select the academic-performance, study-time and AI-use variables.
+2. Remove observations with missing values in the selected variables.
+3. Compare distributions using a histogram, a group box plot and a scatter plot with a fitted linear trend.
+4. Calculate group-level descriptive statistics and estimate `final_score ~ ai_usage_time_minutes + study_hours_per_day`.
 
-The analysis includes:
+## Findings and interpretation
 
-- data import and exploration
-- selection of relevant variables
-- handling of missing values
-- descriptive statistics
-- comparison of AI users and non-users
-- data visualisation
-- linear regression analysis
-- interpretation of statistical results
+Average scores were nearly identical for AI users and non-users in the analysed dataset (approximately **56.80 versus 56.84** in the project results). The regression found no statistically significant association between AI usage time and final score after accounting for daily study time.
 
-## Tools
+This **does not demonstrate that AI has no effect** on learning. Students can differ on unobserved factors, and the design cannot establish causality.
 
-R · tidyverse · ggplot2 · dplyr
+![Final academic score by AI use](Figures/Figure%202.jpeg)
 
-## Repository structure
+*Figure: distribution of final scores for students reporting AI use and those not reporting it.*
 
-- `analysis.R`: complete R script used for the project
-- `Figures/`: selected visual outputs from the analysis
+![AI usage time and final score](Figures/Figure%203.jpeg)
 
-## Data source
+*Figure: observed AI usage time plotted against final score.*
 
-The analysis uses the Student Performance & Academic Trends Dataset obtained from Kaggle.
+## Files and reproducibility
 
-The dataset is not included directly in this repository. The R script documents the variables and analytical workflow used in the project.
+| Path | Purpose |
+| --- | --- |
+| [`analysis.R`](analysis.R) | Data preparation, descriptive statistics, figures and multiple linear regression |
+| [`Figures/`](Figures/) | Curated figures from the project |
+| [`.gitignore`](.gitignore) | Excludes local files and data |
 
-## Key findings
+To reproduce the script:
 
-### AI users vs. non-users
+1. Install R and the `tidyverse` package.
+2. Obtain the **Student Performance & Academic Trends Dataset** from its original Kaggle distribution, respecting its licence.
+3. Prepare the input as `data/ai_student.csv` with the expected variable names.
+4. Run `source("analysis.R")` from the repository root.
 
-The descriptive analysis showed very similar average final scores between students who reported using AI tools and those who did not.
+The dataset is not included here; therefore this repository is **not fully self-contained**. The script writes new PNG figures to the working directory. The curated graphics appear in `Figures/`.
 
-![Final Academic Score by AI Tool Usage](Figures/Figure%202.jpeg)
+## Limitations and reflection
 
-### AI usage intensity
+- Filtering missing observations may change the sample composition.
+- Self-reported use of AI does not reveal the quality or purpose of use.
+- Other determinants of performance are not controlled for in this small regression model.
+- A non-significant association is not evidence that the effect is exactly zero.
+- I learned to distinguish descriptive comparisons, statistical associations and causal conclusions.
 
-The relationship between AI usage time and final academic score appears very weak, with substantial variation in academic performance across different levels of AI usage.
+## Demonstrated skills
 
-![AI Usage Time and Final Academic Score](Figures/Figure%203.jpeg)
+R · tidyverse · Data cleaning · Descriptive statistics · Linear regression · Critical interpretation
 
-The regression analysis found no statistically significant association between AI usage time and final academic score after accounting for daily study time.
-
-These results highlight the importance of distinguishing statistical association from causal interpretation when analysing observational data.
-
-## Author
-
-Sabilia Djamaldiev  
-Master Business Intelligence  
-Behavioral & Digital Economics for Effective Management (BDEEM)  
-Université Marie et Louis Pasteur
+**Author:** Sabilia Djamaldiev · Behavioral and Digital Economics for Effective Management (BDEEM), Université Marie et Louis Pasteur  
+[Professional contact](mailto:sabilia.djamaldiev@edu.univ-fcomte.fr) · [GitHub profile](https://github.com/Sabilia-Djamaldiev)
